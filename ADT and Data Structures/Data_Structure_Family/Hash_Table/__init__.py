@@ -1,13 +1,12 @@
-# A hash table maps a hashable key to a bucket or starting slot using its hash.
-# Equal keys must have equal, stable hashes; distinct keys may collide.
-# Tables support maps, sets, caches and indexes. Separate chaining stores
-# multiple entries per bucket; open addressing probes alternative slots.
-# Load factor is live entries divided by capacity. Open addressing also
-# tracks the fraction of slots that have ever been occupied since rehashing.
-
-
-# Both strategies expect constant-cost hashing and equality and benefit
-# from even hash distribution and a bounded load. Chaining can put many
-# items in one bucket. Open addressing fits entries in one slot array and
-# uses a probe sequence to resolve collisions. The outer arrays can reflect
-# past usage because they do not shrink.
+# A hash table stores entries by key. A hash function converts a key into an integer;
+# taking that integer modulo capacity selects a bucket or a starting slot. A collision
+# occurs when different keys select the same location. Equal keys must have equal stable
+# hashes. Separate chaining stores colliding entries in a collection inside their bucket.
+# Open addressing keeps entries in one array and examines alternative positions (probes)
+# on a collision. A load factor is the number of live entries divided by capacity. In open
+# addressing, deleted markers also occupy probe paths, so the used fraction matters.
+# With well-distributed hashes, bounded load, and constant-cost hashing and equality,
+# lookup is expected constant time. Many collisions can make search linear. Chaining may
+# grow individual buckets; open addressing trades extra empty slots for compact storage.
+# Both may retain capacity after deletion. Maps, Sets, caches and symbol tables commonly
+# use these structures.

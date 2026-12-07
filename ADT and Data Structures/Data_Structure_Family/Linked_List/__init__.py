@@ -1,11 +1,12 @@
-# Linked lists connect separately allocated nodes with links. They support
-# incremental growth and constant-time splices given the adjacent nodes.
-# Finding an indexed position usually requires a traversal. Lists, stacks,
-# queues, deques, and hash buckets can use singly or doubly linked nodes.
-# Circular links return to a sentinel or the first data node instead of None.
-
-
-# Singly linked chains pay for one link per node. Doubly linked lists trade
-# a second link for backward movement and easier endpoint updates. Either
-# kind can be circular. A skip list augments a sorted base chain with
-# randomized forward links to speed ordered lookup.
+# A linked list stores elements in nodes, each of which contains a value and references to
+# other nodes. A reference (or link) identifies another object. Unlike an array, nodes
+# need not occupy adjacent memory. A singly linked node has a next link; a doubly linked
+# node has both next and previous links. A circular list makes the last node link back to
+# the first or to a sentinel (a dummy boundary node). Circular and doubly linked describe
+# independent properties, so one implementation can belong to both types. A skip list adds
+# higher levels of forward links above a sorted base list to speed search.
+# Changing a known neighboring link takes constant time, but finding a numbered position
+# usually requires following links. Doubly linked nodes allow backward movement at the
+# cost of a second reference per node. Skip lists provide expected logarithmic search
+# using random levels. Linked structures are useful in List, Stack, Queue, Deque and hash
+# table implementations.

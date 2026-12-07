@@ -1,13 +1,13 @@
-# A heap organizes one or more trees under heap order. In a min-heap each
-# parent is <= its children; in a max-heap each is >= its children. Reversing
-# the comparison reverses which extreme is accessible. Insert adds a value,
-# peek reads the extreme, and extract removes it. Heaps support priority
-# queues, heapsort and frontier selection in algorithms such as Dijkstra's.
-# Heap families differ in their shape constraints and how they maintain order.
-
-
-# Binary and d-ary heaps use complete trees and can use dense arrays with
-# predictable navigation. Binomial and Fibonacci heaps use heap-ordered
-# forests to support melding. Binomial heaps consolidate by rank eagerly.
-# Fibonacci heaps defer work and favor frequent decrease-key operations,
-# with extra pointers and marks and larger constants than array heaps.
+# A heap maintains an ordering between a parent and its children. In a min heap, every
+# parent is no greater than its children; in a max heap, every parent is no smaller.
+# Following a path from a root therefore leads away from an extreme. A single-tree heap
+# has its extreme at the root; a collection of trees (a forest) can find the extreme among
+# its roots. Peek reads the extreme, extract removes it, and insert adds an element. A
+# priority queue retrieves items according to priority and can use a heap as its storage.
+# Binary and d-ary heaps fill levels from left to right, giving a compact array layout and
+# short paths. Binomial heaps organize trees by rank (a number describing their size) and
+# merge equal ranks. Fibonacci heaps postpone these merges, which makes changing a
+# priority to a smaller value inexpensive on an amortized basis. Meld means combining two
+# heaps. The existing nonbinary heap implementations are min-order; this task adds both
+# orders only to Binary Heap. Heaps support priority queues, sorting, top-k selection and
+# shortest-path frontiers.

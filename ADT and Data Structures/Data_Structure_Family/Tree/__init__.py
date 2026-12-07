@@ -1,18 +1,15 @@
-# A rooted tree connects nodes by parent-child edges. Every node but the root
-# has one parent, with a unique path from the root. Height is the longest
-# root-to-leaf path; degree counts children. Trees organize hierarchies,
-# ordered maps and sets, disk indexes, and interval aggregates. They may
-# use explicit links or implicit positions in an array.
-
-
-# General and binary trees provide explicit hierarchies and traversal.
-# Binary search trees add ordering. AVL height balance and red-black
-# color constraints keep search paths logarithmic. B and B+ trees fit
-# many keys per node to reduce the number of visited nodes, with B+
-# leaves supporting sequential range scans.
-#
-# Segment and Fenwick trees index intervals in arrays. Both build in
-# linear time and support logarithmic updates and sum queries. Fenwick
-# uses fewer slots for sums, while a segment tree can also maintain
-# associative aggregates that lack an inverse. Tries share string
-# prefixes in paths and can compress nonbranching paths into one edge.
+# A rooted tree consists of nodes connected by edges. One root has no parent; every other
+# node has exactly one parent and a unique path from the root. Children are nodes directly
+# below a node. A leaf has no children. Depth counts edges from the root; height is the
+# maximum depth in a nonempty tree. The degree of a node counts its children.
+# General trees allow many children. Binary trees distinguish left and right positions.
+# Binary search trees add key ordering; AVL and red-black trees add balance rules to keep
+# search paths short. B-trees and B+ trees store multiple keys per node to reduce the
+# number of node visits, and B+ trees link leaves for range scans. Segment trees store
+# summaries of intervals; Fenwick trees store selected partial sums in an array. Tries
+# share the initial characters (prefixes) of strings and compressed tries combine
+# consecutive nonbranching edges.
+# These types have different goals: hierarchy traversal, ordered lookup, block-oriented
+# indexes, changing range sums, or string search. Tree structures may use explicit object
+# references or relationships implied by array indices. No single shape or complexity
+# bound applies to all trees.
