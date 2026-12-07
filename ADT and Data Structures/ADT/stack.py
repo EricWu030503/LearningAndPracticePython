@@ -7,8 +7,8 @@
 
 from abc import ABC, abstractmethod
 
-from DS.array import StaticArray
-from DS.linked_list import HeadLinkedChain
+from Data_Structure_Family.Array.static_array import StaticArray
+from Data_Structure_Family.Linked_List.singly_linked_list import HeadLinkedChain
 
 
 # Section 2 — Abstract Interface

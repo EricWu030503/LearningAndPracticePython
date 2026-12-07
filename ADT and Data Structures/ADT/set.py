@@ -6,8 +6,8 @@
 
 from abc import ABC, abstractmethod
 
-from DS.hash_table import SeparateChainingHashTable
-from DS.tree import AVLTree
+from Data_Structure_Family.Hash_Table.chaining_hash_table import SeparateChainingHashTable
+from Data_Structure_Family.Tree.avl_tree import AVLTree
 
 
 # Section 2 — Abstract Interface

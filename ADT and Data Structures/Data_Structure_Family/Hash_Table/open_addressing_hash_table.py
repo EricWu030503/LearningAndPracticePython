@@ -1,89 +1,8 @@
-# Section 1 — General Definition
-# A hash table maps a hashable key to a bucket or starting slot using its hash.
-# Equal keys must have equal, stable hashes; distinct keys may collide.
-# Tables support maps, sets, caches and indexes. Separate chaining stores
-# multiple entries per bucket; open addressing probes alternative slots.
-# Load factor is live entries divided by capacity. Open addressing also
-# tracks the fraction of slots that have ever been occupied since rehashing.
-
-from DS.array import DynamicArray
-
-
-# Section 2 — Separate Chaining
-class SeparateChainingHashTable:
-    # Time O(c), auxiliary O(1) excluding the bucket array.
-    def __init__(self, capacity: int = 8):
-        if capacity < 1:
-            raise ValueError("Capacity must be positive")
-        self._buckets = [None] * capacity
-        self._size = 0
-
-    # Time O(1), auxiliary O(1).
-    def __len__(self):
-        return self._size
-
-    # Time O(1) expected, O(n) worst; auxiliary O(1).
-    def _locate(self, key):
-        slot = hash(key) % len(self._buckets)
-        bucket = self._buckets[slot]
-        if bucket is not None:
-            for i, (stored, _) in enumerate(bucket):
-                if stored is key or stored == key:
-                    return slot, i
-        return slot, -1
-
-    # Time O(1) expected, O(n) worst; auxiliary O(1).
-    def get(self, key):
-        slot, index = self._locate(key)
-        if index < 0:
-            raise KeyError(key)
-        return self._buckets[slot][index][1]
-
-    # Time O(1) expected amortized, O(n) worst;
-    # auxiliary O(1) normally, O(n) on growth.
-    def put(self, key, value):
-        slot, index = self._locate(key)
-        bucket = self._buckets[slot]
-        if index >= 0:
-            bucket[index] = (bucket[index][0], value)
-            return
-        if bucket is None:
-            bucket = self._buckets[slot] = DynamicArray(1)
-        bucket.append((key, value))
-        self._size += 1
-        if self._size > len(self._buckets):
-            self._grow()
-
-    # Time O(c + n) for the rebuild, auxiliary O(c + n).
-    def _grow(self):
-        new_buckets = [None] * (len(self._buckets) * 2)
-        for key, value in self.items():
-            slot = hash(key) % len(new_buckets)
-            if new_buckets[slot] is None:
-                new_buckets[slot] = DynamicArray(1)
-            new_buckets[slot].append((key, value))
-        self._buckets = new_buckets
-
-    # Time O(1) expected, O(n) worst; auxiliary O(1).
-    def remove(self, key):
-        slot, index = self._locate(key)
-        if index < 0:
-            raise KeyError(key)
-        bucket = self._buckets[slot]
-        _, value = bucket.remove(index)
-        if not len(bucket):
-            self._buckets[slot] = None
-        self._size -= 1
-        return value
-
-    # Time O(c + n) to consume, auxiliary O(1).
-    def items(self):
-        for bucket in self._buckets:
-            if bucket is not None:
-                yield from bucket
-
-
-# Section 3 — Open Addressing
+# Section 1 — Open Addressing Hash Table Definition
+# An open-addressed table keeps each key and value in a slot of the same
+# array. Lookup, insertion and deletion follow the same deterministic
+# probe sequence to resolve collisions. A bounded occupied
+# fraction makes this compact table useful for maps and sets.
 # Each probe sequence starts at hash(key) modulo capacity. A deleted slot
 # remains a tombstone so searches can reach entries pushed farther along.
 # Inserting may reuse the first tombstone after checking for a duplicate.
@@ -91,6 +10,13 @@ class SeparateChainingHashTable:
 # Quadratic offsets i*i reach at least half the slots of an odd prime table;
 # keeping occupied slots (including tombstones) at or below half ensures
 # every search can discover a never-used slot.
+
+
+# Section 2 — Shared Slot Array and Probing Strategies
+# Linear probing advances one slot per attempt.
+# Quadratic probing adds the square of the attempt number.
+# Double hashing multiplies the attempt number by a key-derived step.
+# All three strategies share lookup, tombstone reuse and rehashing logic.
 _DELETED = object()
 
 
@@ -198,18 +124,17 @@ class OpenAddressHashTable:
                 yield entry
 
 
-# Section 4 — Complexity Analysis
-# Assuming constant-cost hash and equality and well-distributed probe
-# sequences, a bounded load keeps the expected bucket or probe length O(1).
-# Chaining handles arbitrarily many collisions, but one bucket can become
-# linear. Open addressing has good slot locality (especially linear probing)
-# but contiguous runs can cluster. Quadratic probing reduces primary
-# clustering; keys with the same start still follow the same sequence.
-# Double hashing varies the sequence by key and also uses a constant-size
-# probe state. Poor hash distribution can make reinsertion quadratic.
-# Doubling spreads expected rebuild work over a proportional number of
-# insertions. Open addressing also rebuilds at the same capacity to recycle
-# tombstones. Its trial-division prime search is an additional growth cost.
-# Open addressing uses O(c) slots. Chaining uses O(c + n) active slots and
-# entries, plus any spare capacity retained within nonempty bucket arrays.
-# The outer arrays can reflect peak usage because they do not shrink.
+# Section 3 — Complexity Analysis
+# At bounded load and with well-distributed probe sequences, search takes
+# expected O(1) probes, assuming constant-cost hashing and equality.
+# Linear probing has good locality but contiguous runs can cluster.
+# Quadratic probing reduces primary clustering. Keys with the same start
+# still follow the same sequence. Double hashing varies the sequence by
+# key and uses constant-size probe state. A poor hash distribution can
+# make one probe sequence linear and make reinsertion quadratic.
+#
+# Doubling spreads the expected cost of rebuilding over a proportional
+# number of insertions. A same-capacity rebuild recycles tombstones.
+# Trial-division prime selection adds a separate growth cost. Capacity c
+# requires O(c) total slots. Rehashing holds the old and new arrays
+# simultaneously.

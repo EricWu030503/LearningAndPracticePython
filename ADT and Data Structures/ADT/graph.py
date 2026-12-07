@@ -8,8 +8,8 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
-from DS.array import DynamicArray
-from DS.hash_table import SeparateChainingHashTable
+from Data_Structure_Family.Array.dynamic_array import DynamicArray
+from Data_Structure_Family.Hash_Table.chaining_hash_table import SeparateChainingHashTable
 
 
 # Section 2 — Abstract Interface

@@ -7,8 +7,8 @@
 
 from abc import ABC, abstractmethod
 
-from DS.array import DynamicArray
-from DS.heap import ArrayBinaryHeap
+from Data_Structure_Family.Array.dynamic_array import DynamicArray
+from Data_Structure_Family.Heap.binary_heap import ArrayBinaryHeap
 
 
 # Section 2 — Abstract Interface

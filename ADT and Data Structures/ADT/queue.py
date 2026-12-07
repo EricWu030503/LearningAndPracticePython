@@ -7,8 +7,8 @@
 from abc import ABC, abstractmethod
 
 from ADT.stack import LinkedStack
-from DS.array import CircularBuffer
-from DS.linked_list import DoublyLinkedList
+from Data_Structure_Family.Array.circular_buffer import CircularBuffer
+from Data_Structure_Family.Linked_List.circular_linked_list import DoublyLinkedList
 
 
 # Section 2 — Abstract Interface

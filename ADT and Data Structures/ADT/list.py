@@ -7,8 +7,9 @@
 from abc import ABC, abstractmethod
 from typing import Iterator
 
-from DS.array import DynamicArray
-from DS.linked_list import DoublyLinkedList, SinglyLinkedList
+from Data_Structure_Family.Array.dynamic_array import DynamicArray
+from Data_Structure_Family.Linked_List.circular_linked_list import DoublyLinkedList
+from Data_Structure_Family.Linked_List.singly_linked_list import SinglyLinkedList
 
 
 # Section 2 — Abstract Interface
